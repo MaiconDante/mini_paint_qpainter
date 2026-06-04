@@ -3,7 +3,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QPushButton,
-    QSlider
+    QSlider,
+    QColorDialog
 )
 from PySide6.QtCore import Qt
 from widgets import PaintArea
@@ -26,6 +27,8 @@ class MainWindow(QWidget):
         self.paint_area = PaintArea()
 
         toolbar_layout = QHBoxLayout()
+
+        # Botão limpar
         self.clear_button = QPushButton(
             "Limpar"
         )
@@ -34,6 +37,16 @@ class MainWindow(QWidget):
         )
         toolbar_layout.addWidget(
             self.clear_button
+        )
+        # Botão escolher cor
+        self.color_button = QPushButton(
+            "Cor"
+        )
+        self.color_button.clicked.connect(
+            self.choose_color
+        )
+        toolbar_layout.addWidget(
+            self.color_button
         )
         toolbar_layout.addStretch()
         main_layout.addLayout(
@@ -69,4 +82,12 @@ class MainWindow(QWidget):
         self.paint_area.lines.clear()
 
         self.paint_area.update()
+
+    def choose_color(self):
+
+        color = QColorDialog.getColor()
+
+        if color.isValid():
+
+            self.paint_area.pen_color = color
         

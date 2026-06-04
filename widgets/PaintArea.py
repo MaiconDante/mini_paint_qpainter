@@ -24,6 +24,9 @@ class PaintArea(QWidget):
         # Espessura lápis
         self.pen_width = 4
 
+        # Cor do lápis
+        self.pen_color = Qt.black
+
     def paintEvent(self, event):
 
         painter = QPainter(self)
@@ -37,7 +40,7 @@ class PaintArea(QWidget):
 
         pen.setWidth(self.pen_width)
 
-        pen.setColor(Qt.black)
+        pen.setColor(self.pen_color)
 
         pen.setCapStyle(
             Qt.RoundCap
