@@ -21,6 +21,9 @@ class PaintArea(QWidget):
         # Último ponto mouse
         self.last_point = None
 
+        # Espessura lápis
+        self.pen_width = 4
+
     def paintEvent(self, event):
 
         painter = QPainter(self)
@@ -32,7 +35,7 @@ class PaintArea(QWidget):
 
         pen = QPen()
 
-        pen.setWidth(4)
+        pen.setWidth(self.pen_width)
 
         pen.setColor(Qt.black)
 
@@ -87,4 +90,3 @@ class PaintArea(QWidget):
         if event.button() == Qt.LeftButton:
 
             self.last_point = None
-            
