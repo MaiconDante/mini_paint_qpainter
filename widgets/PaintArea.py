@@ -4,6 +4,7 @@ from PySide6.QtGui import (
     QPen
 )
 from PySide6.QtCore import Qt
+from tools import PenTool
 
 class PaintArea(QWidget):
 
@@ -21,11 +22,7 @@ class PaintArea(QWidget):
         # Último ponto mouse
         self.last_point = None
 
-        # Espessura lápis
-        self.pen_width = 4
-
-        # Cor do lápis
-        self.pen_color = Qt.black
+        self.pen_tool = PenTool()
 
         # Ferramenta atual
         self.current_tool = "pen"
@@ -41,7 +38,9 @@ class PaintArea(QWidget):
 
         pen = QPen()
 
-        pen.setWidth(self.pen_width)
+        pen.setWidth(
+            self.pen_tool.width
+        )
 
         if self.current_tool == "eraser":
 
@@ -49,7 +48,9 @@ class PaintArea(QWidget):
 
         else:
 
-            pen.setColor(self.pen_color)
+            pen.setColor(
+            self.pen_tool.color
+        )
 
         pen.setCapStyle(
             Qt.RoundCap

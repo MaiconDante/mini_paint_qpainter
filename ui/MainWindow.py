@@ -94,7 +94,7 @@ class MainWindow(QWidget):
 
     def change_pen_width(self, value):
 
-        self.paint_area.pen_width = value
+        self.paint_area.pen_tool.width = value
 
     def clear_canvas(self):
 
@@ -108,7 +108,7 @@ class MainWindow(QWidget):
 
         if color.isValid():
 
-            self.paint_area.pen_color = color
+            self.paint_area.pen_tool.color = color
     
     def activate_pen(self):
 
