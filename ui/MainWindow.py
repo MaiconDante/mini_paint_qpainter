@@ -1,9 +1,8 @@
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
-    QLabel
 )
-from PySide6.QtCore import Qt
+from widgets import PaintArea
 
 class MainWindow(QWidget):
 
@@ -19,11 +18,12 @@ class MainWindow(QWidget):
     def setup_ui(self):
 
         main_layout = QVBoxLayout()
-        title = QLabel(
-            "Mini Paint QPainter"
+
+        self.paint_area = PaintArea()
+
+        main_layout.addWidget(
+            self.paint_area
         )
-        title.setAlignment(Qt.AlignCenter)
-        main_layout.addWidget(title)
 
         self.setLayout(main_layout)
         
