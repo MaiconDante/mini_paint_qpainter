@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 )
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QPen, QPixmap, QPainter
+from PySide6.QtGui import QPen, QPixmap, QPainter, QIcon
 from widgets import PaintArea
 from tools import ToolManager
 
@@ -19,6 +19,7 @@ class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
 
+        self.setWindowIcon(QIcon("assets/icon.ico"))
         self.setWindowTitle("Mini Paint QPainter")
         self.resize(1200, 800)
 
