@@ -1,8 +1,8 @@
 from PySide6.QtWidgets import QWidget
 from PySide6.QtGui import (
-    QPainter
+    QPainter,
+    QPen
 )
-
 from PySide6.QtCore import Qt
 
 class PaintArea(QWidget):
@@ -15,6 +15,12 @@ class PaintArea(QWidget):
             600
         )
 
+        # Guarda linhas desenhadas
+        self.lines = []
+
+        # Último ponto mouse
+        self.last_point = None
+
     def paintEvent(self, event):
 
         painter = QPainter(self)
@@ -23,3 +29,62 @@ class PaintArea(QWidget):
             self.rect(),
             Qt.white
         )
+
+        pen = QPen()
+
+        pen.setWidth(4)
+
+        pen.setColor(Qt.black)
+
+        pen.setCapStyle(
+            Qt.RoundCap
+        )
+
+        painter.setPen(pen)
+
+        # Desenha todas linhas
+        for line in self.lines:
+
+            start_point, end_point = line
+
+            painter.drawLine(
+                start_point,
+                end_point
+            )
+
+    def mousePressEvent(self, event):
+
+        if event.button() == Qt.LeftButton:
+
+            self.last_point = (
+                event.position().toPoint()
+            )
+
+    def mouseMoveEvent(self, event):
+
+        if event.buttons() & Qt.LeftButton:
+
+            current_point = (
+                event.position().toPoint()
+            )
+
+            # Guarda linha
+            self.lines.append(
+                (
+                    self.last_point,
+                    current_point
+                )
+            )
+
+            # Atualiza último ponto
+            self.last_point = current_point
+
+            # Atualiza tela
+            self.update()
+
+    def mouseReleaseEvent(self, event):
+
+        if event.button() == Qt.LeftButton:
+
+            self.last_point = None
+            
