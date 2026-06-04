@@ -1,97 +1,99 @@
 from PySide6.QtWidgets import QWidget
-from PySide6.QtGui import (
-    QPainter,
-    QPen
-)
+from PySide6.QtGui import QPainter, QPen
 from PySide6.QtCore import Qt
-from tools import ToolManager
+
 
 class PaintArea(QWidget):
 
     def __init__(self):
         super().__init__()
 
-        self.setMinimumSize(
-            800,
-            600
-        )
+        self.setMinimumSize(800, 600)
 
-        # Guarda linhas desenhadas
-        self.lines = []
+        # histórico de strokes (IMUTÁVEIS)
+        self.strokes = []
 
-        # Último ponto mouse
+        # stroke atual
+        self.current_stroke = []
+
         self.last_point = None
 
-        # Gerenciador de ferramentas
-        self.tool_manager = ToolManager()
+        self.tool_manager = None  # será injetado pela MainWindow
+
+        self.background_color = Qt.white
 
     def paintEvent(self, event):
 
         painter = QPainter(self)
 
-        painter.fillRect(
-            self.rect(),
-            Qt.white
-        )
+        painter.fillRect(self.rect(), self.background_color)
 
-        pen = QPen()
+        # desenha histórico
+        for stroke in self.strokes:
+            for line in stroke:
 
-        current_tool = (
-            self.tool_manager.current_tool
-        )
+                start, end, color, width = line
 
-        pen.setColor(current_tool.color)
+                pen = QPen(color)
+                pen.setWidth(width)
+                pen.setCapStyle(Qt.RoundCap)
 
-        pen.setWidth(current_tool.width)
+                painter.setPen(pen)
+                painter.drawLine(start, end)
 
-        pen.setCapStyle(
-            Qt.RoundCap
-        )
+        # desenha atual
+        for line in self.current_stroke:
 
-        painter.setPen(pen)
+            start, end, color, width = line
 
-        # Desenha todas linhas
-        for line in self.lines:
+            pen = QPen(color)
+            pen.setWidth(width)
+            pen.setCapStyle(Qt.RoundCap)
 
-            start_point, end_point = line
-
-            painter.drawLine(
-                start_point,
-                end_point
-            )
+            painter.setPen(pen)
+            painter.drawLine(start, end)
 
     def mousePressEvent(self, event):
 
         if event.button() == Qt.LeftButton:
 
-            self.last_point = (
-                event.position().toPoint()
-            )
+            self.current_stroke = []
+
+            self.last_point = event.position().toPoint()
 
     def mouseMoveEvent(self, event):
 
-        if event.buttons() & Qt.LeftButton:
+        if not (event.buttons() & Qt.LeftButton):
+            return
 
-            current_point = (
-                event.position().toPoint()
+        current_point = event.position().toPoint()
+
+        tool = self.tool_manager.current_tool
+
+        # define estado FIXO da linha
+        color = tool.color
+        width = tool.width
+
+        # borracha = usa cor de fundo
+        if tool.name == "eraser":
+            color = self.background_color
+
+        if self.last_point is not None:
+
+            self.current_stroke.append(
+                (self.last_point, current_point, color, width)
             )
 
-            # Guarda linha
-            self.lines.append(
-                (
-                    self.last_point,
-                    current_point
-                )
-            )
-
-            # Atualiza último ponto
-            self.last_point = current_point
-
-            # Atualiza tela
-            self.update()
+        self.last_point = current_point
+        self.update()
 
     def mouseReleaseEvent(self, event):
 
         if event.button() == Qt.LeftButton:
 
+            if self.current_stroke:
+                self.strokes.append(self.current_stroke)
+
+            self.current_stroke = []
             self.last_point = None
+            
