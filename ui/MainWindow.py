@@ -1,6 +1,8 @@
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
+    QHBoxLayout,
+    QPushButton,
     QSlider
 )
 from PySide6.QtCore import Qt
@@ -22,6 +24,22 @@ class MainWindow(QWidget):
         main_layout = QVBoxLayout()
 
         self.paint_area = PaintArea()
+
+        toolbar_layout = QHBoxLayout()
+        self.clear_button = QPushButton(
+            "Limpar"
+        )
+        self.clear_button.clicked.connect(
+            self.clear_canvas
+        )
+        toolbar_layout.addWidget(
+            self.clear_button
+        )
+        toolbar_layout.addStretch()
+        main_layout.addLayout(
+            toolbar_layout
+        )
+
         self.width_slider = QSlider(
             Qt.Horizontal
         )
@@ -45,4 +63,10 @@ class MainWindow(QWidget):
     def change_pen_width(self, value):
 
         self.paint_area.pen_width = value
+
+    def clear_canvas(self):
+
+        self.paint_area.lines.clear()
+
+        self.paint_area.update()
         
