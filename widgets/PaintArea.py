@@ -26,6 +26,8 @@ class PaintArea(QWidget):
 
         painter = QPainter(self)
 
+        painter.setRenderHint(QPainter.Antialiasing)
+
         painter.fillRect(self.rect(), self.background_color)
 
         # desenha histórico
@@ -96,4 +98,3 @@ class PaintArea(QWidget):
 
             self.current_stroke = []
             self.last_point = None
-            

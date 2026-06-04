@@ -23,3 +23,4 @@ class ToolManager:
         self.current_tool = (
             self.eraser_tool
         )
+        

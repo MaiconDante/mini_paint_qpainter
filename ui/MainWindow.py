@@ -1,4 +1,5 @@
 from PySide6.QtWidgets import (
+    QFileDialog,
     QWidget,
     QVBoxLayout,
     QHBoxLayout,
@@ -8,7 +9,7 @@ from PySide6.QtWidgets import (
 )
 
 from PySide6.QtCore import Qt
-
+from PySide6.QtGui import QPen, QPixmap, QPainter
 from widgets import PaintArea
 from tools import ToolManager
 
@@ -54,6 +55,14 @@ class MainWindow(QWidget):
         self.undo_button = QPushButton("Desfazer")
         self.undo_button.clicked.connect(self.undo)
         toolbar_layout.addWidget(self.undo_button)
+
+        self.bg_button = QPushButton("Fundo")
+        self.bg_button.clicked.connect(self.choose_background)
+        toolbar_layout.addWidget(self.bg_button)
+
+        self.save_button = QPushButton("Salvar PNG")
+        self.save_button.clicked.connect(self.save_png)
+        toolbar_layout.addWidget(self.save_button)
 
         toolbar_layout.addStretch()
 
@@ -112,3 +121,49 @@ class MainWindow(QWidget):
         if self.paint_area.strokes:
             self.paint_area.strokes.pop()
             self.paint_area.update()
+
+    def choose_background(self):
+
+        color = QColorDialog.getColor()
+
+        if color.isValid():
+
+            self.paint_area.background_color = color
+            self.paint_area.update()
+
+    def save_png(self):
+
+        file_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Salvar imagem",
+            "",
+            "PNG Files (*.png)"
+        )
+
+        if not file_path:
+            return
+
+        pixmap = QPixmap(self.paint_area.size())
+        pixmap.fill(self.paint_area.background_color)
+
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.Antialiasing)
+
+        # desenhar strokes
+        for stroke in self.paint_area.strokes:
+
+            for line in stroke:
+
+                start, end, color, width = line
+
+                pen = QPen(color)
+                pen.setWidth(width)
+                pen.setCapStyle(Qt.RoundCap)
+
+                painter.setPen(pen)
+                painter.drawLine(start, end)
+
+        painter.end()
+
+        pixmap.save(file_path)
+        
