@@ -27,6 +27,9 @@ class PaintArea(QWidget):
         # Cor do lápis
         self.pen_color = Qt.black
 
+        # Ferramenta atual
+        self.current_tool = "pen"
+
     def paintEvent(self, event):
 
         painter = QPainter(self)
@@ -40,7 +43,13 @@ class PaintArea(QWidget):
 
         pen.setWidth(self.pen_width)
 
-        pen.setColor(self.pen_color)
+        if self.current_tool == "eraser":
+
+            pen.setColor(Qt.white)
+
+        else:
+
+            pen.setColor(self.pen_color)
 
         pen.setCapStyle(
             Qt.RoundCap

@@ -48,6 +48,25 @@ class MainWindow(QWidget):
         toolbar_layout.addWidget(
             self.color_button
         )
+        self.pen_button = QPushButton(
+            "Lápis"
+        )
+        self.eraser_button = QPushButton(
+            "Borracha"
+        )
+        self.pen_button.clicked.connect(
+            self.activate_pen
+        )
+        self.eraser_button.clicked.connect(
+            self.activate_eraser
+        )
+        toolbar_layout.addWidget(
+            self.pen_button
+        )
+
+        toolbar_layout.addWidget(
+            self.eraser_button
+        )
         toolbar_layout.addStretch()
         main_layout.addLayout(
             toolbar_layout
@@ -90,4 +109,13 @@ class MainWindow(QWidget):
         if color.isValid():
 
             self.paint_area.pen_color = color
+    
+    def activate_pen(self):
+
+        self.paint_area.current_tool = "pen"
+
+
+    def activate_eraser(self):
+
+        self.paint_area.current_tool = "eraser"
         
