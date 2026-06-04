@@ -4,7 +4,7 @@ from PySide6.QtGui import (
     QPen
 )
 from PySide6.QtCore import Qt
-from tools import PenTool, EraserTool
+from tools import ToolManager
 
 class PaintArea(QWidget):
 
@@ -22,12 +22,8 @@ class PaintArea(QWidget):
         # Último ponto mouse
         self.last_point = None
 
-        # Instancia o lápis e borracha
-        self.pen_tool = PenTool()
-        self.eraser_tool = EraserTool()
-
-        # Ferramenta atual
-        self.current_tool = "pen"
+        # Gerenciador de ferramentas
+        self.tool_manager = ToolManager()
 
     def paintEvent(self, event):
 
@@ -40,17 +36,9 @@ class PaintArea(QWidget):
 
         pen = QPen()
 
-        if self.current_tool == "eraser":
-
-            current_tool = (
-                self.eraser_tool
-            )
-
-        else:
-
-            current_tool = (
-                self.pen_tool
-            )
+        current_tool = (
+            self.tool_manager.current_tool
+        )
 
         pen.setColor(current_tool.color)
 
